@@ -4,14 +4,12 @@ import {
   metrics,
   gradeTable,
   usageTable,
-  paramTable,
   prepSteps,
   readingResult,
 } from '@/content/home';
 import { guides } from '@/content/guides';
 import { SpeedTest } from '@/features/speed-test';
 import { GuideTable } from '@/app/_components/GuideTable';
-import { Diagram } from '@/app/_components/Diagram';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -83,25 +81,6 @@ export default function Home() {
           </div>
         ))}
 
-        <h2>측정은 이렇게 이루어집니다</h2>
-        <p>
-          가까운 Cloudflare 엣지에 HTTPS 다중 스트림을 연결해 회선을 포화시키고, 일정 간격으로 순간
-          속도를 샘플링합니다. 속도가 충분히 안정되면 상한 시간을 채우지 않고 조기 종료하지만,
-          최소 8초는 측정합니다. 재방문이면 초반 몇 초가 실제 회선 속도보다 빠르게 흐르기 때문에,
-          그 구간에서 끝내면 속도가 부풀려집니다.
-        </p>
-        <Diagram
-          kind="measure-flow"
-          caption="연결을 하나만 열면 회선이 다 차지 않아 실제보다 낮게 나옵니다. 그래서 여러 개를 동시에 엽니다."
-        />
-        <GuideTable {...paramTable} />
-        <p>
-          측정에 이름·연락처·주소 등의 입력을 요구하지 않습니다. 화면에 표시되는 통신사와 지역은 공인
-          IP 기반 광역 추정값이며 실제 위치와 다를 수 있습니다. 자세한 기준은{' '}
-          <Link href="/methodology">측정 방법론</Link>과{' '}
-          <Link href="/privacy">개인정보 처리방침</Link>에 있습니다.
-        </p>
-
         <h2>자주 묻는 질문</h2>
         {faq.map((item) => (
           <div key={item.q}>
@@ -109,6 +88,13 @@ export default function Home() {
             <p>{item.a}</p>
           </div>
         ))}
+
+        <p>
+          측정에 이름·연락처·주소 등의 입력을 요구하지 않습니다. 화면에 표시되는 통신사와 지역은 공인
+          IP 기반 광역 추정값이며 실제 위치와 다를 수 있습니다. 자세한 기준은{' '}
+          <Link href="/methodology">측정 방법론</Link>과{' '}
+          <Link href="/privacy">개인정보 처리방침</Link>에 있습니다.
+        </p>
 
         <h2>측정 결과가 기대와 다르다면</h2>
         <p>

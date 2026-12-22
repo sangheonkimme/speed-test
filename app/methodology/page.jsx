@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { paramTable } from '@/content/home';
+import { GuideTable } from '@/app/_components/GuideTable';
 import { Diagram } from '@/app/_components/Diagram';
 import { SITE_URL, breadcrumbJsonLd, orgRef } from '@/content/site';
 
@@ -83,6 +85,8 @@ export default function MethodologyPage() {
         다운로드가 회선을 채운 상태의 지연은 이와 별개로 측정합니다 — 유휴 상태의 지연과
         부하 중 지연은 다른 값이므로 섞지 않습니다.
       </p>
+
+      <GuideTable {...paramTable} />
 
       <h2>오차 요인</h2>
       <p>
