@@ -3,7 +3,7 @@
   --font-brand:"Wanted Sans Variable","Wanted Sans","Pretendard Variable",-apple-system,sans-serif;
   --primary:#0066FF;
   --label-strong:#111;--label-normal:#171719;
-  --label-neutral:rgba(46,47,51,.88);--label-alt:rgba(55,56,60,.61);--label-assist:rgba(55,56,60,.28);
+  --label-neutral:rgba(46,47,51,.88);--label-alt:rgba(55,56,60,.8);--label-assist:rgba(55,56,60,.72);
   --line:rgba(112,115,124,.16);--line-dash:rgba(112,115,124,.22);
   --fill:rgba(112,115,124,.08);--fill-10:rgba(112,115,124,.10);--fill-12:rgba(112,115,124,.12);--fill-strong:rgba(112,115,124,.28);
   --bg-alt:#f7f7f8;
@@ -138,7 +138,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(0,102,255,.45);outli
 .cm:hover{background:var(--fill-12)}
 .cm .ic{width:44px;height:44px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .cm .b{flex:1;min-width:0}
-.cm .tag{font-size:11px;font-weight:600;color:rgba(55,56,60,.4)}
+.cm .tag{font-size:11px;font-weight:600;color:var(--label-assist)}
 .cm .t{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--label-strong);margin:2px 0 3px}
 .cm .d{font-size:12px;color:var(--label-alt);line-height:1.4}
 .commerce-card h2{font-size:15px;margin-bottom:2px}
