@@ -3,6 +3,11 @@ import { describe, expect, it } from "vitest";
 import MethodologyPage from "./page";
 
 describe("측정 방법론", () => {
+  it("측정 파라미터를 표로 공개한다", () => {
+    render(<MethodologyPage />);
+    expect(screen.getByText("측정 파라미터")).toBeInTheDocument();
+  });
+
   it("Cloudflare Anycast 특성을 실제 서버 위치보다 강하게 표현하지 않는다", () => {
     render(<MethodologyPage />);
 

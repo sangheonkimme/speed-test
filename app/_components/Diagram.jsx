@@ -14,6 +14,7 @@ const C = {
   primary: "var(--primary)",
 };
 
+/** 좌표는 반드시 숫자로 넘긴다 — 문자열이면 x + w / 2 가 이어붙어("8" + 65 → "865") 글자가 그림 밖으로 나간다. */
 function Box({ x, y, w, h, label, sub, accent }) {
   return (
     <g>
@@ -68,10 +69,10 @@ function Bottleneck() {
         공유기 앞까지, 와이파이 측정은 무선 구간까지 함께 잽니다.
       </desc>
       <Defs />
-      <Box x="8" y="30" w="120" h="52" label="통신사 회선" sub="요금제 상한" />
-      <Box x="168" y="30" w="100" h="52" label="모뎀" />
-      <Box x="308" y="30" w="110" h="52" label="공유기" sub="무선 구간" accent />
-      <Box x="458" y="30" w="120" h="52" label="내 기기" sub="노트북·휴대폰" />
+      <Box x={8} y={30} w={120} h={52} label="통신사 회선" sub="요금제 상한" />
+      <Box x={168} y={30} w={100} h={52} label="모뎀" />
+      <Box x={308} y={30} w={110} h={52} label="공유기" sub="무선 구간" accent />
+      <Box x={458} y={30} w={120} h={52} label="내 기기" sub="노트북·휴대폰" />
       <Arrow x1="130" y1="56" x2="166" y2="56" />
       <Arrow x1="270" y1="56" x2="306" y2="56" />
       <Arrow x1="420" y1="56" x2="456" y2="56" />
@@ -229,8 +230,8 @@ function MeasureFlow() {
         브라우저가 가까운 Cloudflare 접속 지점에 연결 다섯 개를 동시에 열어 회선을 채우고, 0.2초마다 순간
         속도를 기록합니다. 값이 안정되면 상한 시간을 채우지 않고 끝냅니다.
       </desc>
-      <Box x="8" y="56" w="130" h="56" label="내 브라우저" />
-      <Box x="470" y="56" w="162" h="56" label="Cloudflare 엣지" sub="가까운 접속 지점" accent />
+      <Box x={8} y={56} w={130} h={56} label="내 브라우저" />
+      <Box x={470} y={56} w={162} h={56} label="Cloudflare 엣지" sub="가까운 접속 지점" accent />
       {[0, 1, 2, 3, 4].map((i) => (
         <line
           key={i}

@@ -26,7 +26,14 @@ describe("홈 게시자 콘텐츠", () => {
     const captions = [...container.querySelectorAll("caption")].map((c) => c.textContent);
     expect(captions).toContain("다운로드 속도 등급 기준");
     expect(captions).toContain("용도별 적합도 판정 기준");
-    expect(captions).toContain("측정 파라미터");
+  });
+
+  it("측정 원리는 홈에 두지 않고 방법론 링크로만 안내한다", () => {
+    const { container } = render(<Home />);
+
+    expect(screen.queryByText("측정은 이렇게 이루어집니다")).not.toBeInTheDocument();
+    expect(container.querySelector(".figure")).toBeNull();
+    expect(container.querySelector('a[href="/methodology"]')).not.toBeNull();
   });
 
   it("본문 분량이 최소 기준을 넘는다", () => {
